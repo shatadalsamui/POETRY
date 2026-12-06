@@ -23,9 +23,13 @@ export default function Home() {
           {/* Left Column: Portrait & Calligraphic Signature */}
           <div className="flex flex-col items-center shrink-0 w-56 sm:w-60 md:w-64">
             <div className="relative w-48 sm:w-52 md:w-56 shadow-xl border-3 border-white rotate-[-1.5deg] hover:rotate-0 transition-transform duration-700">
-              <img
+              <Image
                 src="/p1.jpg"
                 alt="Depali Samui | দীপালী সামুই - কবি ও সাহিত্যিক"
+                width={1280}
+                height={1280}
+                preload
+                sizes="(max-width: 640px) 192px, (max-width: 768px) 208px, 224px"
                 className="w-full h-auto object-contain rounded-xs"
               />
             </div>

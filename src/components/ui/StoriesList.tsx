@@ -53,7 +53,7 @@ export default function StoriesList({ stories }: StoriesListProps) {
         {displayedStories.map((story) => (
           <StaggerItem key={story.id}>
             <Link href={`/stories/${story.id}`} className="block h-full group">
-              <article className="h-full bg-[var(--color-vintage-ivory)]/95 backdrop-blur-md p-8 md:p-10 rounded-sm shadow-sm border border-[var(--color-antique-gold)]/40 relative overflow-hidden group-hover:shadow-[0_10px_30px_rgb(179,139,77,0.15)] transition-all duration-500 flex flex-col group-hover:-translate-y-1">
+              <article className="h-full bg-[var(--color-vintage-ivory)]/[0.96] p-8 md:p-10 rounded-sm shadow-sm border border-[var(--color-antique-gold)]/40 relative overflow-hidden group-hover:shadow-[0_10px_30px_rgb(179,139,77,0.15)] transition-[transform,box-shadow,border-color] duration-500 flex flex-col group-hover:-translate-y-1">
                 <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-gradient-to-b from-[var(--color-accent)] to-[#6a1e12] opacity-80" />
                 
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -88,8 +88,8 @@ export default function StoriesList({ stories }: StoriesListProps) {
                     book={story.category}
                     type="story"
                   />
-                  <span className="inline-flex items-center gap-2 text-sm font-semibold tracking-wider text-[var(--color-accent)] uppercase group-hover:gap-3 transition-all font-serif">
-                    পড়ুন <span aria-hidden="true">&rarr;</span>
+                  <span className="inline-flex items-center gap-2 text-sm font-semibold tracking-wider text-[var(--color-accent)] uppercase font-serif">
+                    পড়ুন <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
                   </span>
                 </div>
               </article>

@@ -32,7 +32,7 @@ export default function BookReaderSidebar({
             src={currentBook.coverFront}
             alt={`${currentBook.title} ফ্রন্ট`}
             fill
-            priority
+            preload
             className="object-cover"
             sizes="144px"
           />
@@ -42,7 +42,7 @@ export default function BookReaderSidebar({
             src={currentBook.coverBack}
             alt={`${currentBook.title} ব্যাক`}
             fill
-            priority
+            preload
             className="object-cover"
             sizes="144px"
           />
@@ -78,7 +78,7 @@ export default function BookReaderSidebar({
               <button
                 key={poem.id}
                 onClick={() => onSelectPoem(index)}
-                className={`w-full flex items-center justify-between px-4 py-3.5 rounded-xs font-serif transition-all duration-200 text-left cursor-pointer ${
+                className={`w-full flex items-center justify-between px-4 py-3.5 rounded-xs font-serif transition-[transform,background-color,color,border-color,box-shadow] duration-200 text-left cursor-pointer ${
                   isActive
                     ? "bg-[var(--color-accent)] text-white shadow-md font-bold translate-x-1.5 border-l-4 border-l-[var(--color-antique-gold)]"
                     : "bg-white/80 hover:bg-white text-[var(--color-ink)] border border-[var(--color-antique-gold)]/30 hover:border-[var(--color-accent)]/60 shadow-2xs"
@@ -105,7 +105,7 @@ export default function BookReaderSidebar({
       <div className="mt-6 pt-4 border-t border-[var(--color-antique-gold)]/30">
         <Link
           href="/contact"
-          className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-sm bg-[var(--color-accent)] hover:bg-[#7e2214] text-white border border-[var(--color-accent)] shadow-2xs hover:shadow-xs transition-all duration-300 font-serif font-bold text-xs sm:text-sm text-center group/buy"
+          className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-sm bg-[var(--color-accent)] hover:bg-[#7e2214] text-white border border-[var(--color-accent)] shadow-2xs hover:shadow-xs transition-[background-color,box-shadow] duration-300 font-serif font-bold text-xs sm:text-sm text-center group/buy"
         >
           <span>🛒</span>
           <span>বইটি কিনতে চাইলে যোগাযোগ করুন</span>

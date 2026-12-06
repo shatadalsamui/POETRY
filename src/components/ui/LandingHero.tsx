@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import Divider from "@/components/ui/Divider";
 import { motion, AnimatePresence } from "framer-motion";
@@ -24,75 +24,97 @@ interface WispItem {
 }
 
 export default function LandingHero({ newPoems, newStories }: LandingHeroProps) {
-  // 1. Build list of only new items
-  const allNewItems: WispItem[] = [
-    ...newPoems.map((p) => {
-      const lines = p.content
-        .split("\n")
-        .map((l) => l.trim())
-        .filter(Boolean);
-      return {
-        id: p.id,
-        type: "poem" as const,
-        title: p.title,
-        content: p.content,
-        date: p.date,
-        book: p.book,
-        excerpt: lines.slice(0, 2),
-        href: `/poems/${p.id}`,
-      };
-    }),
-    ...newStories.map((s) => {
-      const sentences = s.content
-        .split("।")
-        .map((sen) => sen.trim())
-        .filter(Boolean);
-      const excerpt = sentences.length >= 2 
-        ? [sentences[0] + "।", sentences[1] + "।"]
-        : [sentences[0] + "।"];
-      return {
-        id: s.id,
-        type: "story" as const,
-        title: s.title,
-        content: s.content,
-        date: s.date,
-        book: s.category,
-        excerpt: excerpt,
-        href: `/stories/${s.id}`,
-      };
-    }),
-  ];
+  // 1. Build list of only new items (memoized so hover/carousel ticks don't re-split text)
+  const allNewItems = useMemo<WispItem[]>(
+    () => [
+      ...newPoems.map((p) => {
+        const lines = p.content
+          .split("\n")
+          .map((l) => l.trim())
+          .filter(Boolean);
+        return {
+          id: p.id,
+          type: "poem" as const,
+          title: p.title,
+          content: p.content,
+          date: p.date,
+          book: p.book,
+          excerpt: lines.slice(0, 2),
+          href: `/poems/${p.id}`,
+        };
+      }),
+      ...newStories.map((s) => {
+        const sentences = s.content
+          .split("।")
+          .map((sen) => sen.trim())
+          .filter(Boolean);
+        const excerpt =
+          sentences.length >= 2
+            ? [sentences[0] + "।", sentences[1] + "।"]
+            : [sentences[0] + "।"];
+        return {
+          id: s.id,
+          type: "story" as const,
+          title: s.title,
+          content: s.content,
+          date: s.date,
+          book: s.category,
+          excerpt,
+          href: `/stories/${s.id}`,
+        };
+      }),
+    ],
+    [newPoems, newStories]
+  );
 
-  // 2. Randomly shuffle queue on mount so poems and stories appear evenly on every reload
+  // 2. Keep initial painted card steady during hero entrance, shuffle subsequent order smoothly
   const [items, setItems] = useState<WispItem[]>(allNewItems);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
 
   useEffect(() => {
-    if (allNewItems.length <= 1) return;
-    const rafId = window.requestAnimationFrame(() => {
-      const shuffled = [...allNewItems];
-      for (let i = shuffled.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-      }
-      setItems(shuffled);
-      setCurrentIndex(0);
-    });
-    return () => window.cancelAnimationFrame(rafId);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    if (allNewItems.length <= 2) return;
+    const [first, ...rest] = allNewItems;
+    for (let i = rest.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [rest[i], rest[j]] = [rest[j], rest[i]];
+    }
+    const timer = setTimeout(() => {
+      setItems([first, ...rest]);
+    }, 800);
+    return () => clearTimeout(timer);
+  }, [allNewItems]);
 
   useEffect(() => {
     if (items.length <= 1 || isPaused || isShareModalOpen) return;
 
-    // Cycle to next item in the shuffled queue every 7.5 seconds
-    const interval = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % items.length);
-    }, 7500);
+    let interval: ReturnType<typeof setInterval> | null = null;
 
-    return () => clearInterval(interval);
+    const start = () => {
+      if (interval) clearInterval(interval);
+      if (document.hidden) return;
+      interval = setInterval(() => {
+        setCurrentIndex((prev) => (prev + 1) % items.length);
+      }, 7500);
+    };
+
+    const handleVisibility = () => {
+      if (document.hidden) {
+        if (interval) clearInterval(interval);
+        interval = null;
+      } else {
+        start();
+      }
+    };
+
+    start();
+    document.addEventListener("visibilitychange", handleVisibility);
+
+    return () => {
+      if (interval) clearInterval(interval);
+      document.removeEventListener("visibilitychange", handleVisibility);
+    };
   }, [items.length, isPaused, isShareModalOpen]);
 
   const currentItem = items[currentIndex] || items[0];
@@ -139,7 +161,7 @@ export default function LandingHero({ newPoems, newStories }: LandingHeroProps) 
               >
                 <Link
                   href={currentItem.href}
-                  className="group block text-left p-3.5 sm:p-4.5 rounded-2xl bg-[#fbf9f4]/60 hover:bg-[#fbf9f4]/95 backdrop-blur-md border border-[var(--color-antique-gold)]/40 hover:border-[var(--color-accent)]/60 shadow-[0_10px_30px_rgba(0,0,0,0.06)] hover:shadow-[0_15px_35px_rgba(152,43,27,0.15)] transition-all duration-500 hover:-translate-y-1"
+                  className="group block text-left p-3.5 sm:p-4.5 rounded-2xl bg-[#fbf9f4]/60 hover:bg-[#fbf9f4]/95 backdrop-blur-md border border-[var(--color-antique-gold)]/40 hover:border-[var(--color-accent)]/60 shadow-[0_10px_30px_rgba(0,0,0,0.06)] hover:shadow-[0_15px_35px_rgba(152,43,27,0.15)] transition-[transform,background-color,border-color,box-shadow] duration-500 hover:-translate-y-1"
                 >
                   {/* Top Header Tag */}
                   <div className="flex items-center justify-between gap-2 mb-2">

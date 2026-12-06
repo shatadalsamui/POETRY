@@ -120,7 +120,7 @@ export default function ShareCardModal({
                 <button
                   type="button"
                   onClick={() => setMode("few")}
-                  className={`px-3.5 py-1 rounded-full text-xs font-serif font-bold transition-all cursor-pointer ${
+                  className={`px-3.5 py-1 rounded-full text-xs font-serif font-bold transition-colors cursor-pointer ${
                     mode === "few"
                       ? "bg-[var(--color-accent)] text-white shadow-xs"
                       : "text-[var(--color-ink)]/80 hover:text-[var(--color-accent)]"
@@ -131,7 +131,7 @@ export default function ShareCardModal({
                 <button
                   type="button"
                   onClick={() => setMode("half")}
-                  className={`px-3.5 py-1 rounded-full text-xs font-serif font-bold transition-all cursor-pointer ${
+                  className={`px-3.5 py-1 rounded-full text-xs font-serif font-bold transition-colors cursor-pointer ${
                     mode === "half"
                       ? "bg-[var(--color-accent)] text-white shadow-xs"
                       : "text-[var(--color-ink)]/80 hover:text-[var(--color-accent)]"

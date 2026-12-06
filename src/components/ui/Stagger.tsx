@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useMemo } from "react";
 import { motion, Variants } from "framer-motion";
 
 interface StaggerProps {
@@ -9,17 +9,33 @@ interface StaggerProps {
   delay?: number;
 }
 
-export function StaggerContainer({ children, className, delay = 0.1 }: StaggerProps) {
-  const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: delay,
-        delayChildren: Math.min(0.2, delay * 2),
-      },
+const ITEM_VARIANTS: Variants = {
+  hidden: { opacity: 0, y: 30 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      type: "spring",
+      stiffness: 120,
+      damping: 25,
     },
-  };
+  },
+};
+
+export function StaggerContainer({ children, className, delay = 0.1 }: StaggerProps) {
+  const containerVariants = useMemo<Variants>(
+    () => ({
+      hidden: { opacity: 0 },
+      show: {
+        opacity: 1,
+        transition: {
+          staggerChildren: delay,
+          delayChildren: Math.min(0.2, delay * 2),
+        },
+      },
+    }),
+    [delay]
+  );
 
   return (
     <motion.div
@@ -34,21 +50,8 @@ export function StaggerContainer({ children, className, delay = 0.1 }: StaggerPr
 }
 
 export function StaggerItem({ children, className }: { children: React.ReactNode; className?: string }) {
-  const itemVariants: Variants = {
-    hidden: { opacity: 0, y: 30 },
-    show: { 
-      opacity: 1, 
-      y: 0,
-      transition: {
-        type: "spring",
-        stiffness: 120,
-        damping: 25
-      }
-    },
-  };
-
   return (
-    <motion.div variants={itemVariants} className={className} style={{ willChange: "transform, opacity" }}>
+    <motion.div variants={ITEM_VARIANTS} className={className}>
       {children}
     </motion.div>
   );

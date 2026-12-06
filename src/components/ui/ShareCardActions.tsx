@@ -36,7 +36,7 @@ export default function ShareCardActions({
         type="button"
         disabled={!hasCard || isGenerating}
         onClick={onPrimaryShare}
-        className="w-full py-2.5 sm:py-3 px-4 rounded-xs bg-[var(--color-accent)] hover:bg-[#7e2214] disabled:opacity-50 text-white font-serif font-bold text-sm sm:text-base shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+        className="w-full py-2.5 sm:py-3 px-4 rounded-xs bg-[var(--color-accent)] hover:bg-[#7e2214] disabled:opacity-50 text-white font-serif font-bold text-sm sm:text-base shadow-sm hover:shadow-md transition-[background-color,box-shadow] flex items-center justify-center gap-2 cursor-pointer"
       >
         <Share2 className="w-4 h-4 shrink-0" />
         <span>

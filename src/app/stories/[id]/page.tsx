@@ -200,7 +200,7 @@ export default async function StoryReadingPage(
         {prevStory ? (
           <Link
             href={`/stories/${prevStory.id}`}
-            className="flex flex-col p-4 sm:p-5 bg-[var(--color-vintage-ivory)] border border-[var(--color-antique-gold)]/40 hover:border-[var(--color-accent)] rounded-sm shadow-sm transition-all hover:-translate-y-0.5 group"
+            className="flex flex-col p-4 sm:p-5 bg-[var(--color-vintage-ivory)] border border-[var(--color-antique-gold)]/40 hover:border-[var(--color-accent)] rounded-sm shadow-sm transition-[transform,border-color] hover:-translate-y-0.5 group"
           >
             <span className="text-xs font-semibold text-[var(--color-accent)] tracking-wider uppercase flex items-center gap-1.5 mb-1">
               <span aria-hidden="true" className="group-hover:-translate-x-1 transition-transform">←</span> পূর্ববর্তী পাতা
@@ -214,7 +214,7 @@ export default async function StoryReadingPage(
         {nextStory ? (
           <Link
             href={`/stories/${nextStory.id}`}
-            className="flex flex-col items-end text-right p-4 sm:p-5 bg-[var(--color-vintage-ivory)] border border-[var(--color-antique-gold)]/40 hover:border-[var(--color-accent)] rounded-sm shadow-sm transition-all hover:-translate-y-0.5 group sm:col-start-2"
+            className="flex flex-col items-end text-right p-4 sm:p-5 bg-[var(--color-vintage-ivory)] border border-[var(--color-antique-gold)]/40 hover:border-[var(--color-accent)] rounded-sm shadow-sm transition-[transform,border-color] hover:-translate-y-0.5 group sm:col-start-2"
           >
             <span className="text-xs font-semibold text-[var(--color-accent)] tracking-wider uppercase flex items-center gap-1.5 mb-1">
               পরবর্তী পাতা <span aria-hidden="true" className="group-hover:translate-x-1 transition-transform">→</span>

@@ -59,7 +59,7 @@ export default function ContactPage() {
                   href="https://www.facebook.com/profile.php?id=61558047953743"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 px-6 py-2 bg-[var(--color-vintage-ivory)] border border-[var(--color-antique-gold)]/60 rounded-sm text-[var(--color-ink)] font-medium hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition-all hover:-translate-y-0.5 shadow-xs group/fb text-sm sm:text-base"
+                  className="inline-flex items-center gap-2.5 px-6 py-2 bg-[var(--color-vintage-ivory)] border border-[var(--color-antique-gold)]/60 rounded-sm text-[var(--color-ink)] font-medium hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition-[transform,border-color,color] hover:-translate-y-0.5 shadow-xs group/fb text-sm sm:text-base"
                 >
                   <svg
                     width="18"

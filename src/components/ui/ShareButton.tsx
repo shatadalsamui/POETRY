@@ -1,8 +1,13 @@
 "use client";
 
 import React, { useState, useCallback } from "react";
-import ShareCardModal from "@/components/ui/ShareCardModal";
+import dynamic from "next/dynamic";
 import { copyTextToClipboard } from "@/lib/share-card/shareActions";
+
+const ShareCardModal = dynamic(
+  () => import("@/components/ui/ShareCardModal"),
+  { ssr: false }
+);
 
 interface ShareButtonProps {
   path: string;
@@ -29,9 +34,11 @@ export default function ShareButton({
 }: ShareButtonProps) {
   const [copied, setCopied] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [hasOpenedModal, setHasOpenedModal] = useState(false);
 
   const setModalOpen = useCallback(
     (open: boolean) => {
+      if (open) setHasOpenedModal(true);
       setIsModalOpen(open);
       onModalOpenChange?.(open);
     },
@@ -75,7 +82,7 @@ export default function ShareButton({
             : "লিঙ্ক কপি করতে ক্লিক করুন"
         }
         aria-label={copied ? "লিঙ্ক কপি হয়েছে" : label}
-        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-serif font-medium transition-all duration-300 cursor-pointer ${
+        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-serif font-medium transition-[transform,background-color,color,border-color] duration-300 cursor-pointer ${
           copied
             ? "bg-[var(--color-accent-green)] text-white shadow-xs scale-105 border border-transparent"
             : "bg-[var(--color-vintage-ivory)] text-[var(--color-ink)]/85 hover:text-[var(--color-accent)] border border-[var(--color-antique-gold)]/45 hover:border-[var(--color-accent)]/60 hover:bg-white/90 shadow-2xs"
@@ -112,7 +119,7 @@ export default function ShareButton({
         )}
       </button>
 
-      {hasRichCardData && title && content && (
+      {hasOpenedModal && hasRichCardData && title && content && (
         <ShareCardModal
           isOpen={isModalOpen}
           onClose={() => setModalOpen(false)}

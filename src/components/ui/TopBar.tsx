@@ -21,11 +21,11 @@ export default function TopBar() {
   const mobileLinks = [{ href: "/", label: "মূল পাতা" }, ...links];
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-[var(--color-vintage-ivory)]/88 backdrop-blur-md border-b-2 border-double border-[var(--color-antique-gold)]/40 shadow-sm transition-all duration-300">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-[var(--color-vintage-ivory)]/94 border-b-2 border-double border-[var(--color-antique-gold)]/40 shadow-sm [transform:translateZ(0)]">
       <div className="max-w-6xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between relative">
         {/* Fountain Pen Motif / Logo Area */}
         <Link href="/" className="flex items-center gap-2.5 group">
-          <div className="w-8 h-8 rounded-full bg-[var(--color-vintage-ivory)] border border-[var(--color-antique-gold)]/50 flex items-center justify-center shadow-xs transition-all duration-500 group-hover:border-[var(--color-accent)] group-hover:shadow-[0_0_12px_rgba(152,43,27,0.2)] group-hover:scale-105">
+          <div className="w-8 h-8 rounded-full bg-[var(--color-vintage-ivory)] border border-[var(--color-antique-gold)]/50 flex items-center justify-center shadow-xs transition-[transform,border-color,box-shadow] duration-500 group-hover:border-[var(--color-accent)] group-hover:shadow-[0_0_12px_rgba(152,43,27,0.2)] group-hover:scale-105">
             <svg
               width="18"
               height="18"
@@ -101,7 +101,7 @@ export default function TopBar() {
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-expanded={isMobileMenuOpen}
             aria-label={isMobileMenuOpen ? "সূচিপত্র বন্ধ করুন" : "সূচিপত্র খুলুন"}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-serif font-bold tracking-wide border transition-all shadow-xs cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-serif font-bold tracking-wide border transition-colors shadow-xs cursor-pointer ${
               isMobileMenuOpen
                 ? "bg-[var(--color-ink)] text-[var(--color-vintage-ivory)] border-[var(--color-ink)]"
                 : "bg-[var(--color-accent)] text-white border-[var(--color-antique-gold)]/60 hover:bg-[#7d2215]"
@@ -127,11 +127,11 @@ export default function TopBar() {
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25 }}
-            className="md:hidden overflow-hidden bg-[var(--color-vintage-ivory)]/98 backdrop-blur-md border-b-2 border-double border-[var(--color-antique-gold)]/50 shadow-xl absolute top-full left-0 right-0"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+            className="md:hidden overflow-hidden bg-[var(--color-vintage-ivory)]/[0.98] border-b-2 border-double border-[var(--color-antique-gold)]/50 shadow-xl absolute top-full left-0 right-0"
           >
             <nav className="flex flex-col px-6 py-3">
               {mobileLinks.map((link) => {

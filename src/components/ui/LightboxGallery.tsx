@@ -29,7 +29,7 @@ export default function LightboxGallery({ images }: LightboxGalleryProps) {
           <StaggerItem key={img.id} className="h-full">
             <div 
               onClick={() => setSelectedImage(img)}
-              className="relative group overflow-hidden rounded-sm bg-[var(--color-vintage-ivory)] border-2 border-[var(--color-antique-gold)]/40 shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-1 cursor-pointer flex flex-col h-full"
+              className="relative group overflow-hidden rounded-sm bg-[var(--color-vintage-ivory)] border-2 border-[var(--color-antique-gold)]/40 shadow-sm hover:shadow-xl transition-[transform,box-shadow] duration-500 hover:-translate-y-1 cursor-pointer flex flex-col h-full"
             >
               <div className="relative overflow-hidden cursor-zoom-in aspect-[3/4] w-full">
                 <Image 
@@ -37,7 +37,7 @@ export default function LightboxGallery({ images }: LightboxGalleryProps) {
                   alt={img.caption || img.title || "গ্যালারি চিত্র"}
                   width={img.width}
                   height={img.height}
-                  priority={index < 3}
+                  preload={index < 2}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 33vw"
                 />
@@ -92,7 +92,7 @@ export default function LightboxGallery({ images }: LightboxGalleryProps) {
                   width={selectedImage.width}
                   height={selectedImage.height}
                   className="max-h-[78vh] w-auto object-contain rounded-xs border-2 sm:border-4 border-[var(--color-antique-gold)]/60 shadow-2xl"
-                  sizes="100vw"
+                  sizes="(max-width: 768px) 95vw, 896px"
                 />
 
                 {/* Lightbox Caption */}

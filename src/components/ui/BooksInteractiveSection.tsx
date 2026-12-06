@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect, useMemo, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Poem } from "@/lib/data";
 import { StaggerContainer, StaggerItem } from "@/components/ui/Stagger";
@@ -26,95 +26,81 @@ export default function BooksInteractiveSection({
 
   const readingContainerRef = useRef<HTMLDivElement>(null);
 
-  const booksData: Record<string, BookInfo> = {
-    "okhor-hridoyer-nibhrito-deep": {
-      id: "okhor-hridoyer-nibhrito-deep",
-      title: "অক্ষর হৃদয়ের নিভৃত দীপ",
-      publisher: "নোটবুক পাবলিশার্স",
-      coverFront: "/b31.jpg",
-      coverBack: "/b32.jpg",
-      poems: okhorHridoyerNibhrtoDeepPoems,
-    },
-    "neel-kuyasha": {
-      id: "neel-kuyasha",
-      title: "নীল কুয়াশা",
-      publisher: "নোটবুক পাবলিশার্স • কলকাতা আন্তর্জাতিক বইমেলা ২০২৬",
-      coverFront: "/b21.jpg",
-      coverBack: "/b22.jpg",
-      poems: neelKuyashaPoems,
-    },
-    jibonlata: {
-      id: "jibonlata",
-      title: "জীবনলতা",
-      publisher: "ধানসিড়ি প্রকাশনা • কলকাতা আন্তর্জাতিক বইমেলা ২০২৫",
-      coverFront: "/b11.jpg",
-      coverBack: "/b12.jpg",
-      poems: jibonlataPoems,
-    },
-  };
+  const booksData = useMemo<Record<string, BookInfo>>(
+    () => ({
+      "okhor-hridoyer-nibhrito-deep": {
+        id: "okhor-hridoyer-nibhrito-deep",
+        title: "অক্ষর হৃদয়ের নিভৃত দীপ",
+        publisher: "নোটবুক পাবলিশার্স",
+        coverFront: "/b31.jpg",
+        coverBack: "/b32.jpg",
+        poems: okhorHridoyerNibhrtoDeepPoems,
+      },
+      "neel-kuyasha": {
+        id: "neel-kuyasha",
+        title: "নীল কুয়াশা",
+        publisher: "নোটবুক পাবলিশার্স • কলকাতা আন্তর্জাতিক বইমেলা ২০২৬",
+        coverFront: "/b21.jpg",
+        coverBack: "/b22.jpg",
+        poems: neelKuyashaPoems,
+      },
+      jibonlata: {
+        id: "jibonlata",
+        title: "জীবনলতা",
+        publisher: "ধানসিড়ি প্রকাশনা • কলকাতা আন্তর্জাতিক বইমেলা ২০২৫",
+        coverFront: "/b11.jpg",
+        coverBack: "/b12.jpg",
+        poems: jibonlataPoems,
+      },
+    }),
+    [jibonlataPoems, neelKuyashaPoems, okhorHridoyerNibhrtoDeepPoems]
+  );
 
   const currentBook = selectedBook ? booksData[selectedBook] : null;
   const currentPoem = currentBook ? currentBook.poems[activePoemIndex] : null;
+  const prevBookRef = useRef<string | null>(null);
 
-  const scrollToPoemTop = (instant = false) => {
-    if (typeof window !== "undefined") {
-      window.scrollTo({
-        top: 0,
-        behavior: instant ? ("instant" as ScrollBehavior) : "smooth",
-      });
-      const scrollContainer = document.getElementById("main-scroll-container");
-      if (scrollContainer) {
-        scrollContainer.scrollTo({
-          top: 0,
-          behavior: instant ? ("instant" as ScrollBehavior) : "smooth",
-        });
-      }
+  const scrollToPoemTop = useCallback((instant = false) => {
+    const scrollContainer = document.getElementById("main-scroll-container");
+    const behavior = instant ? ("instant" as ScrollBehavior) : "smooth";
+    if (scrollContainer) {
+      scrollContainer.scrollTo({ top: 0, behavior });
+    } else if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior });
     }
-  };
+  }, []);
 
   useEffect(() => {
     if (selectedBook !== null) {
-      scrollToPoemTop(true);
-      const timer = setTimeout(() => {
-        scrollToPoemTop(false);
-      }, 50);
-      return () => clearTimeout(timer);
+      const bookChanged = prevBookRef.current !== selectedBook;
+      scrollToPoemTop(bookChanged);
     }
-  }, [activePoemIndex, selectedBook]);
+    prevBookRef.current = selectedBook;
+  }, [activePoemIndex, selectedBook, scrollToPoemTop]);
 
   const handleSelectPoem = (bookKey: string, poemIndex: number) => {
     setSelectedBook(bookKey);
     setActivePoemIndex(poemIndex);
     setOpenDrawer(null);
-    scrollToPoemTop(true);
-    setTimeout(() => {
-      scrollToPoemTop(false);
-    }, 50);
-    setTimeout(() => {
-      scrollToPoemTop(false);
-    }, 360);
   };
 
   const handleNextPoem = () => {
     if (currentBook && activePoemIndex < currentBook.poems.length - 1) {
       setActivePoemIndex((prev) => prev + 1);
-      scrollToPoemTop();
     }
   };
 
   const handlePrevPoem = () => {
     if (activePoemIndex > 0) {
       setActivePoemIndex((prev) => prev - 1);
-      scrollToPoemTop();
     }
   };
 
   const handleSelectPoemFromList = (index: number) => {
     setActivePoemIndex(index);
-    scrollToPoemTop();
   };
 
-  const bookKeys = Object.keys(booksData);
+  const bookKeys = useMemo(() => Object.keys(booksData), [booksData]);
 
   const handleSwitchBook = () => {
     if (!selectedBook) return;
@@ -123,10 +109,6 @@ export default function BooksInteractiveSection({
     const nextBookKey = bookKeys[nextIdx];
     setSelectedBook(nextBookKey);
     setActivePoemIndex(0);
-    scrollToPoemTop(true);
-    setTimeout(() => {
-      scrollToPoemTop(false);
-    }, 360);
   };
 
   const nextBookKey = selectedBook ? bookKeys[(bookKeys.indexOf(selectedBook) + 1) % bookKeys.length] : "";
@@ -148,10 +130,11 @@ export default function BooksInteractiveSection({
             className="w-full"
           >
             <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10 items-start">
-              {Object.values(booksData).map((book) => (
+              {Object.values(booksData).map((book, idx) => (
                 <StaggerItem key={book.id}>
                   <BookShelfCard
                     book={book}
+                    isFirst={idx === 0}
                     isOpen={openDrawer === book.id}
                     onToggleOpen={() =>
                       setOpenDrawer(openDrawer === book.id ? null : book.id)

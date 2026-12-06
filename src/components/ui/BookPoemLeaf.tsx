@@ -86,7 +86,7 @@ export default function BookPoemLeaf({
         <button
           onClick={onPrevPoem}
           disabled={activePoemIndex === 0}
-          className="px-4 py-2 rounded-xs border border-[var(--color-antique-gold)]/50 hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] disabled:opacity-30 disabled:pointer-events-none transition-all cursor-pointer font-bold bg-white/60"
+          className="px-4 py-2 rounded-xs border border-[var(--color-antique-gold)]/50 hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer font-bold bg-white/60"
         >
           ← পূর্ববর্তী পাতা
         </button>
@@ -98,7 +98,7 @@ export default function BookPoemLeaf({
         <button
           onClick={onNextPoem}
           disabled={activePoemIndex === totalPoems - 1}
-          className="px-4 py-2 rounded-xs border border-[var(--color-antique-gold)]/50 hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] disabled:opacity-30 disabled:pointer-events-none transition-all cursor-pointer font-bold bg-white/60"
+          className="px-4 py-2 rounded-xs border border-[var(--color-antique-gold)]/50 hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer font-bold bg-white/60"
         >
           পরবর্তী পাতা →
         </button>

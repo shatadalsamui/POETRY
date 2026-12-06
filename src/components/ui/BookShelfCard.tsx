@@ -17,6 +17,7 @@ export interface BookInfo {
 
 interface BookShelfCardProps {
   book: BookInfo;
+  isFirst?: boolean;
   isOpen: boolean;
   onToggleOpen: () => void;
   onSelectPoem: (poemIndex: number) => void;
@@ -24,6 +25,7 @@ interface BookShelfCardProps {
 
 export default function BookShelfCard({
   book,
+  isFirst = false,
   isOpen,
   onToggleOpen,
   onSelectPoem,
@@ -34,25 +36,25 @@ export default function BookShelfCard({
 
       {/* Front and Back Covers */}
       <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 mb-5 w-full relative z-10">
-        <div className="relative w-44 sm:w-48 md:w-52 h-62 sm:h-68 md:h-70 bg-white shadow-[0_8px_30px_rgb(0,0,0,0.15)] border border-[var(--color-antique-gold)]/40 flex-shrink-0 overflow-hidden transition-all duration-500 group-hover:-translate-y-2 group-hover:shadow-[0_20px_40px_rgb(179,139,77,0.25)]">
+        <div className="relative w-44 sm:w-48 md:w-52 h-62 sm:h-68 md:h-70 bg-white shadow-[0_8px_30px_rgb(0,0,0,0.15)] border border-[var(--color-antique-gold)]/40 flex-shrink-0 overflow-hidden transition-[transform,box-shadow] duration-500 group-hover:-translate-y-2 group-hover:shadow-[0_20px_40px_rgb(179,139,77,0.25)]">
           <Image
             src={book.coverFront}
             alt={`${book.title} প্রচ্ছদ`}
             fill
-            priority
+            preload={isFirst}
             className="object-cover"
-            sizes="208px"
+            sizes="(max-width: 640px) 176px, (max-width: 768px) 192px, 208px"
           />
           <div className="absolute left-0 inset-y-0 w-3 bg-gradient-to-r from-black/40 via-black/10 to-transparent pointer-events-none" />
         </div>
-        <div className="relative w-44 sm:w-48 md:w-52 h-62 sm:h-68 md:h-70 bg-white shadow-[0_8px_30px_rgb(0,0,0,0.15)] border border-[var(--color-antique-gold)]/40 flex-shrink-0 overflow-hidden transition-all duration-500 group-hover:-translate-y-2 group-hover:shadow-[0_20px_40px_rgb(179,139,77,0.25)]">
+        <div className="relative w-44 sm:w-48 md:w-52 h-62 sm:h-68 md:h-70 bg-white shadow-[0_8px_30px_rgb(0,0,0,0.15)] border border-[var(--color-antique-gold)]/40 flex-shrink-0 overflow-hidden transition-[transform,box-shadow] duration-500 group-hover:-translate-y-2 group-hover:shadow-[0_20px_40px_rgb(179,139,77,0.25)]">
           <Image
             src={book.coverBack}
             alt={`${book.title} ব্যাক কভার`}
             fill
-            priority
+            preload={isFirst}
             className="object-cover"
-            sizes="208px"
+            sizes="(max-width: 640px) 176px, (max-width: 768px) 192px, 208px"
           />
           <div className="absolute right-0 inset-y-0 w-3 bg-gradient-to-l from-black/40 via-black/10 to-transparent pointer-events-none" />
         </div>
@@ -76,7 +78,7 @@ export default function BookShelfCard({
         {/* Collapsible Dropdown for 5 Poems */}
         <button
           onClick={onToggleOpen}
-          className="w-full flex items-center justify-between px-4 sm:px-5 py-2.5 sm:py-3 rounded-sm bg-[#fbf9f4] hover:bg-white border border-[var(--color-antique-gold)]/40 shadow-2xs hover:shadow-xs transition-all duration-300 group/btn cursor-pointer"
+          className="w-full flex items-center justify-between px-4 sm:px-5 py-2.5 sm:py-3 rounded-sm bg-[#fbf9f4] hover:bg-white border border-[var(--color-antique-gold)]/40 shadow-2xs hover:shadow-xs transition-[background-color,box-shadow] duration-300 group/btn cursor-pointer"
           aria-expanded={isOpen}
         >
           <span className="flex items-center gap-2.5 text-sm sm:text-base font-serif font-bold text-[var(--color-ink)] group-hover/btn:text-[var(--color-accent)] transition-colors">
@@ -111,7 +113,7 @@ export default function BookShelfCard({
                   <button
                     key={poem.id}
                     onClick={() => onSelectPoem(index)}
-                    className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xs bg-white/85 hover:bg-white border border-[var(--color-antique-gold)]/25 hover:border-[var(--color-accent)] shadow-2xs hover:shadow-xs transition-all duration-200 group/item cursor-pointer text-left"
+                    className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xs bg-white/85 hover:bg-white border border-[var(--color-antique-gold)]/25 hover:border-[var(--color-accent)] shadow-2xs hover:shadow-xs transition-[background-color,border-color,box-shadow] duration-200 group/item cursor-pointer text-left"
                   >
                     <div className="flex items-center gap-2.5 truncate pr-2 font-serif">
                       <span className="text-xs font-bold text-[var(--color-accent)]">
@@ -121,7 +123,7 @@ export default function BookShelfCard({
                         {poem.title}
                       </span>
                     </div>
-                    <span className="text-xs font-bold text-[var(--color-accent)] uppercase opacity-80 group-hover/item:opacity-100 group-hover/item:translate-x-0.5 transition-all shrink-0">
+                    <span className="text-xs font-bold text-[var(--color-accent)] uppercase opacity-80 group-hover/item:opacity-100 group-hover/item:translate-x-0.5 transition-[transform,opacity] shrink-0">
                       পড়ুন →
                     </span>
                   </button>
@@ -134,7 +136,7 @@ export default function BookShelfCard({
         {/* Buy / Contact Button */}
         <Link
           href="/contact"
-          className="w-full flex items-center justify-center gap-2.5 px-5 py-3 rounded-sm bg-[var(--color-accent)] hover:bg-[#7e2214] text-white border border-[var(--color-accent)] shadow-sm hover:shadow-md transition-all duration-300 group/buy font-serif font-bold text-sm sm:text-base text-center cursor-pointer"
+          className="w-full flex items-center justify-center gap-2.5 px-5 py-3 rounded-sm bg-[var(--color-accent)] hover:bg-[#7e2214] text-white border border-[var(--color-accent)] shadow-sm hover:shadow-md transition-[background-color,box-shadow] duration-300 group/buy font-serif font-bold text-sm sm:text-base text-center cursor-pointer"
         >
           <span className="text-base">🛒</span>
           <span>বইটি কিনতে চাইলে যোগাযোগ করুন</span>
